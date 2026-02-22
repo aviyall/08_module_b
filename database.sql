@@ -1,0 +1,19 @@
+CREATE DATABASE ssrms;
+
+USE ssrms;
+
+CREATE TABLE users(
+    id INT NOT NULL AUTO_INCREMENT,
+    name VARCHAR(50),
+    email VARCHAR(100) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    role VARCHAR(20) NOT NULL DEFAULT 'CITIZEN',
+    PRIMARY KEY(id)
+);
+
+CREATE TABLE categories(
+    id INT NOT NULL AUTO_INCREMENT,
+    name VARCHAR(50) NOT NULL,
+    priority VARCHAR(25) NOT NULL DEFAULT 'LOW',
+    PRIMARY KEY(id)
+);
